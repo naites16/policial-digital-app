@@ -1,0 +1,80 @@
+﻿
+> policial-digital-app@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 1178.2ms
+  Running TypeScript ...
+  Collecting page data using 31 workers ...
+node.exe : API key should be set when 
+using the Gemini API.
+No C:\Program Files\nodejs\npm.ps1:29 
+caractere:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpec 
+   ified: (API key should ...the Gem  
+  ini API.:String) [], RemoteExcept   
+ ion
+    + FullyQualifiedErrorId : NativeC 
+   ommandError
+ 
+API key should be set when using the 
+Gemini API.
+  Generating static pages using 31 workers (0/7) ...
+API key should be set when using the 
+Gemini API.
+API key should be set when using the 
+Gemini API.
+  Generating static pages using 31 workers (1/7) 
+Ô¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/nova". Read more: https://nextj
+s.org/docs/messages/missing-suspense-w
+ith-csr-bailout
+    at Q (F:\00 - CIENCIA DE DADOS\red
+ator\policial-digital-app\.next\server
+\chunks\ssr\_ac3fcfd7._.js:2:2111)
+    at o (F:\00 - CIENCIA DE DADOS\red
+ator\policial-digital-app\.next\server
+\chunks\ssr\_ac3fcfd7._.js:4:5284)
+    at n (F:\00 - CIENCIA DE DADOS\red
+ator\policial-digital-app\.next\server
+\chunks\ssr\_ac3fcfd7._.js:4:7669)
+    at an (F:\00 - CIENCIA DE DADOS\re
+dator\policial-digital-app\node_module
+s\next\dist\compiled\next-server\app-p
+age-turbo.runtime.prod.js:2:84360)
+    at ai (F:\00 - CIENCIA DE DADOS\re
+dator\policial-digital-app\node_module
+s\next\dist\compiled\next-server\app-p
+age-turbo.runtime.prod.js:2:86179)
+    at al (F:\00 - CIENCIA DE DADOS\re
+dator\policial-digital-app\node_module
+s\next\dist\compiled\next-server\app-p
+age-turbo.runtime.prod.js:2:107953)
+    at as (F:\00 - CIENCIA DE DADOS\re
+dator\policial-digital-app\node_module
+s\next\dist\compiled\next-server\app-p
+age-turbo.runtime.prod.js:2:105368)
+    at aa (F:\00 - CIENCIA DE DADOS\re
+dator\policial-digital-app\node_module
+s\next\dist\compiled\next-server\app-p
+age-turbo.runtime.prod.js:2:84712)
+    at ai (F:\00 - CIENCIA DE DADOS\re
+dator\policial-digital-app\node_module
+s\next\dist\compiled\next-server\app-p
+age-turbo.runtime.prod.js:2:86228)
+    at ai (F:\00 - CIENCIA DE DADOS\re
+dator\policial-digital-app\node_module
+s\next\dist\compiled\next-server\app-p
+age-turbo.runtime.prod.js:2:104708)
+Error occurred prerendering page 
+"/nova". Read more: https://nextjs.org
+/docs/messages/prerender-error
+Export encountered an error on 
+/nova/page: /nova, exiting the build.
+Ô¿» Next.js build worker exited with 
+code: 1 and signal: null

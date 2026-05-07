@@ -1,0 +1,77 @@
+# DOCUMENTO TÉCNICO DE REFERÊNCIA: APLICATIVO POLICIAL DIGITAL (REDAÇÃO DE B.O.)
+
+## 1. Visão Geral do Projeto
+O **Policial Digital** é um Progressive Web App (PWA) de alta performance projetado para auxiliar policiais militares na redação do histórico de Boletins de Ocorrência (B.O.). O objetivo central é reduzir a carga cognitiva do policial no local dos fatos, garantindo que nenhum detalhe jurídico ou factual importante seja esquecido, e automatizando a transcrição estruturada dos fatos para sistemas legados.
+
+---
+
+## 2. O Que o Aplicativo Faz (Fluxo de Operação)
+1. **Coleta Guiada (Tutor):** O aplicativo guia o policial através de uma interface de chat, solicitando informações cruciais (natureza, envolvidos, dinâmica, providências).
+2. **Processamento de Evidências:** Permite o envio de imagens (fotos de documentos ou do cenário) para extração automática de dados de qualificação via OCR/Visão Computacional da IA.
+3. **Redação Automatizada:** Utiliza o modelo Gemini 1.5 Flash para transformar o diálogo e as imagens em um histórico técnico estruturado, seguindo as normas da legislação penal brasileira.
+4. **Saída Limpa:** Gera um texto formatado, pronto para ser copiado e colado diretamente no sistema oficial da PMMG, sem necessidade de edições manuais exaustivas.
+
+---
+
+## 3. Requisitos de Negócio e Funcionais
+*   **Gestão de Ocorrências Locais:** Armazenamento offline de rascunhos utilizando banco de dados local (IndexedDB) para garantir que dados não sejam perdidos em áreas sem cobertura de sinal.
+*   **Extração de Qualificação:** Capacidade de ler documentos e extrair nomes, CPFs e endereços automaticamente.
+*   **Estruturação em Tópicos:** Entrega obrigatória de 5 seções no histórico:
+    1. Condutas Iniciais;
+    2. Tipificação do Crime;
+    3. Qualificação dos Envolvidos;
+    4. Narrativa dos Fatos (Imparcial e em 3ª pessoa);
+    5. Providências Tomadas.
+
+---
+
+## 4. Requisitos Técnicos
+*   **Framework:** Next.js (React) com suporte a PWA (instalável no Android/iOS).
+*   **Interface:** Design responsivo focado em usabilidade sob estresse (alto contraste, tipografia clara).
+*   **Backend:** API Serverless para comunicação segura com provedores de IA.
+*   **Integração:** Google Gemini API (v1.5 Flash) via SDK oficial `@google/genai`.
+*   **Persistência Local:** Dexie.js para gerenciamento de estado resiliente no navegador.
+
+---
+
+## 5. Requisitos Não Funcionais
+*   **Velocidade:** Latência de resposta da IA otimizada (< 5 segundos para históricos complexos).
+*   **Confiabilidade:** Factualismo rigoroso (configuração de temperatura de IA em 0.1 para evitar alucinações).
+*   **Seguranca:** Comunicação criptografada via HTTPS (SSL/TLS).
+*   **Disponibilidade:** Acesso via navegador ou ícone de aplicativo no celular.
+
+---
+
+## 6. Limitações Conhecidas
+*   **Dependência de Conectividade:** O processamento final do histórico exige conexão com a internet (API da IA).
+*   **Qualidade do Input:** A precisão do histórico depende da clareza das informações inseridas pelo policial durante a coleta.
+*   **Transitoriedade:** O aplicativo não é um sistema de custódia de dados de longo prazo; é uma ferramenta de redação. Os dados devem ser movidos para o sistema oficial e limpos do dispositivo.
+
+---
+
+## 7. Adequação à LGPD (Lei Geral de Proteção de Dados)
+O projeto adota o princípio de **Privacy by Design**:
+*   **Minimização de Dados:** Apenas os dados estritamente necessários para o B.O. são processados.
+*   **Não Retenção de Memória:** O sistema utiliza "System Prompts" que instruem explicitamente a IA a NÃO armazenar, aprender ou treinar com os dados sensíveis de cada sessão.
+*   **Armazenamento Efêmero:** Dados locais podem ser limpos manualmente pelo usuário através da função "Purge", garantindo que informações sensíveis não permaneçam no hardware do policial após o turno.
+*   **Isolamento:** Não há cruzamento de dados pessoais entre diferentes usuários ou ocorrências.
+
+---
+
+## 8. Estimativa de Custos (Gemini 1.5 Flash)
+A escolha do modelo *1.5 Flash* visa o equilíbrio entre inteligência e baixo custo:
+*   **Custo por Ocorrência:** Aproximadamente **$0.0005 USD** (menos de R$ 0,01 por B.O.).
+*   **Volume:** Com 1 dólar de crédito de API, é possível redigir aproximadamente 2.000 históricos policiais complexos.
+*   **Tier Gratuito:** O Google oferece um nível gratuito para desenvolvedores que pode cobrir toda a fase de testes e homologação sem custos.
+
+---
+
+## 9. Justificativa para Aprovação
+1. **Redução de Erros:** Padroniza a redação técnica, evitando nulidades processuais por falta de informações.
+2. **Economia de Tempo:** Reduz o tempo de permanência do policial na delegacia ou viatura redigindo textos longos, aumentando o tempo de patrulhamento efetivo.
+3. **Modernização:** Alinha a PMMG às melhores práticas globais de uso de IA generativa aplicada à segurança pública, com foco em soberania de dados e ética.
+
+---
+**Data:** 20 de Março de 2026
+**Versão:** 1.0.0
+**Status:** MVP

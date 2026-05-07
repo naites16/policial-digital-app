@@ -1,0 +1,7 @@
+﻿next.config.ts(2,25): error TS7016: Could not find a declaration file for module 'next-pwa'. 'F:/00 - CIENCIA DE DADOS/redator/policial-digital-app/node_modules/next-pwa/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/next-pwa` if it exists or add a new declaration (.d.ts) file containing `declare module 'next-pwa';`
+src/app/api/gemini/redigir/route.ts(1,10): error TS2724: '"next"' has no exported member named 'NextRequest'. Did you mean 'NextApiRequest'?
+src/app/api/gemini/redigir/route.ts(1,23): error TS2724: '"next"' has no exported member named 'NextResponse'. Did you mean 'NextApiResponse'?
+src/app/api/gemini/redigir/route.ts(45,21): error TS2353: Object literal may only specify known properties, and 'inlineData' does not exist in type '{ text: string; }'.
+src/app/nova/page.tsx(23,13): error TS2353: Object literal may only specify known properties, and 'audioTranscrito' does not exist in type '{ dataHora: string; natureza: string; local: string; envolvidos: string; audioBase64?: string | undefined; imagensBase64?: string[] | undefined; }'.
+src/app/nova/page.tsx(259,60): error TS2339: Property 'audioTranscrito' does not exist on type '{ dataHora: string; natureza: string; local: string; envolvidos: string; audioBase64?: string | undefined; imagensBase64?: string[] | undefined; }'.
